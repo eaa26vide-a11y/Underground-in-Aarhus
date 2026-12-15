@@ -1,0 +1,337 @@
+/* colors and fonts */
+:root {
+  --navy: #181033;
+  --pink: #ff45a8;
+  --green: #50d667;
+  --burgundy: #4c1830;
+  --gold: #b0975a;
+  --grey: #dddddd;
+
+  --heading-font: "Anton", Impact, sans-serif;
+  --body-font: "Fira Code", monospace;
+}
+
+* {
+  box-sizing: border-box; /* box size */
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--navy);
+  color: white;
+  font-family: var(--body-font);
+}
+
+.hero {
+  position: relative;          /* lets the video sit behind the text */
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 70px 13px 13px;
+  text-align: center;
+  color: black;
+  overflow: hidden;
+}
+
+.hero video {
+  position: absolute;
+  inset: 0;                    /* stretch to all four edges */
+  width: 100%;
+  height: 100%;
+  object-fit: cover;           /* fill the area without stretching the video */
+  z-index: -1;                 /* put it behind the text */
+}
+
+.hero h1,
+.hero p {
+  background:#ddddddb5 ;
+  padding: 6px 10px;
+}
+
+.hero h1 {
+  font-family: var(--heading-font);
+  font-weight: 400;
+  font-size: clamp(1.8rem, 5vw, 4rem);
+}
+
+.hero p {
+  max-width: 580px;
+  font-size: clamp(0.9rem, 1.6vw, 1.4rem);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);   /* three equal columns */
+  gap: 60px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 70px 30px;
+}
+
+.card {
+  display: block;
+  background: white;
+  color: black;
+  text-decoration: none;       /* removes the link underline */
+  text-align: center;
+  border-radius: 20px;
+  padding: 10px 30px 12px;
+}
+
+.card h2 {
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+
+.card-image {
+  position: relative;          /* stars and tags are placed relative to this */
+}
+
+.card-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border: 4px solid var(--navy);
+}
+
+/* The stars on location cards */
+.card-image::before,
+.card-image::after {
+  content: "★";
+  position: absolute;
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.card-image::before {
+  color: var(--pink);
+  top: 0;
+  left: -24px;
+}
+
+.card-image::after {
+  color: var(--green);
+  bottom: -4px;
+  right: -26px;
+}
+
+/* The location tags */
+.tags {
+  position: absolute;
+  left: 15px;
+  right: 15px;
+  bottom: 10px;
+  display: flex;
+  flex-wrap: wrap-reverse;     /* extra tags wrap onto a row above */
+  gap: 6px;
+  list-style: none;
+}
+
+.tags li {
+  background: var(--burgundy);
+  color: white;
+  border-radius: 20px;
+  padding: 2px 8px;
+  font-size: 0.7rem;
+}
+
+footer {
+  background: var(--burgundy);
+  padding: 10px 21px 40px;
+  font-size: 0.85rem;
+}
+
+.newsletter {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.newsletter input {
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 5px;
+}
+
+.newsletter button {
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--gold);
+  font-family: var(--body-font);
+  cursor: pointer;
+}
+
+/* ----- Subpage header ----- */
+.subpage .hero {
+  min-height: 0;
+  height: clamp(260px, 25vw, 380px);
+  padding: 0;
+}
+
+.back-button {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  width: 60px;
+  height: 60px;
+  background: var(--pink);
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 1.5rem;
+}
+
+/* ----- Green title bar ----- */
+.title-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 50px;
+  background: var(--green);
+  color: var(--navy);
+  padding: 18px 40px;
+}
+
+.title-bar h1 {
+  margin-right: auto;               /* pushes the links to the right */
+  font-family: var(--heading-font);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(1.8rem, 3vw, 2.7rem);
+}
+
+.title-bar a {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: inherit;
+  text-decoration: none;
+  font-weight: 600;
+  overflow-wrap: anywhere;          /* long links wrap instead of overflowing */
+}
+
+.title-bar img {
+  width: 28px;
+  height: 28px;
+}
+
+/* ----- text + dropdowns side by side ----- */
+.content {
+  display: grid;
+  grid-template-columns: 2fr 1fr;   /* text gets twice the width */
+  gap: 60px;
+  align-items: start;
+  padding: 32px 18px 50px 33px;
+}
+
+.description {
+  font-size: clamp(0.9rem, 1.5vw, 1.4rem);
+  line-height: 1.5;
+}
+
+.description p + p {
+  margin-top: 1.5em;                /* space between paragraphs */
+}
+
+/* ----- dropdown buttons ----- */
+.accordion-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding: 20px 27px;
+  border: 0;
+  background: var(--green);
+  color: var(--navy);
+  font: 600 1.1rem var(--body-font);
+  text-align: left;
+  cursor: pointer;
+}
+
+.accordion-button.pink {
+  background: var(--pink);
+}
+
+.accordion-button::before {         /* the little arrow */
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-right: 4px solid;
+  border-bottom: 4px solid;
+  transform: rotate(45deg);
+}
+
+.accordion-panel {
+  background: var(--green);
+  color: var(--navy);
+  padding: 20px 27px;
+}
+
+.accordion-panel.pink {
+  background: var(--pink);
+}
+
+.accordion-button[aria-expanded="true"]::before {
+  transform: rotate(225deg);
+}
+
+/* texture on the homepage header */
+.noise {
+  position: relative;
+  overflow: hidden;
+}
+
+.noise::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.3'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+
+
+/* for tablets and phones*/
+@media (max-width: 900px) {
+
+  /* cards in a column instead of a row */
+  .cards {
+    grid-template-columns: minmax(0, 362px);   /* one column, max 362px wide */
+    justify-content: center;                   /* centre it on the screen */
+    gap: 33px;
+    padding: 39px 30px;
+  }
+
+  /* smaller header text on small screens */
+  .hero {
+    min-height: 260px;
+  }
+}
+
+.content {
+    grid-template-columns: 1fr;     /* text first, dropdowns below */
+    gap: 30px;
+    padding: 18px 0 0;
+  }
+
+  .description {
+    padding: 0 13px;
+  }
+
+  .title-bar {
+    flex-direction: column;         /* title and links on separate lines */
+    align-items: flex-start;
+    gap: 6px;
+    padding: 10px 13px 18px;
+  }

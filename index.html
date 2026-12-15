@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome to Aarhus</title>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="mystyle.css">
+</head>
+<body>
+<audio id="click-sound" src="sounds/click.mp3" preload="auto"></audio>
+  <header class="hero">
+    <video autoplay muted loop playsinline>
+      <source src="videos/home-video.mp4" type="video/mp4">
+    </video>
+    <h1 class="noise">Welcome to Aarhus, artsy pants</h1>
+    <p>New to the city? Not sure where to start your artistic journey?
+       Looking for inspiration and new friends? Start here.</p>
+  </header>
+
+  <main class="cards">
+    <a class="card" href="institut-for-x.html">
+      <h2>Institut for (X)</h2>
+      <div class="card-image">
+      <img src="photos/x-image.png" alt="Painted buildings along a path at Institut for (X)">
+      <ul class="tags">
+        <li>Events</li>
+        <li>Meet people</li>
+        <li>English-friendly</li>
+      </ul>
+    </div>
+      <p>Click to read more</p>
+    </a>
+
+    <a class="card" href="volume-village.html">
+      <h2>Volume village</h2>
+      <div class="card-image">
+      <img src="photos/volume-image.png" alt="The buildings at volume village">
+      <ul class="tags">
+        <li>Live music</li>
+        <li>Meet people</li>
+        <li>Budget-friendly</li>
+      </ul>
+      </div>
+      <p>Click to read more</p>
+    </a>
+
+    <a class="card" href="kh-artspace.html">
+      <h2>KH7 artspace</h2>
+      <div class="card-image">
+      <img src="photos/kh-image.png" alt="Art installation at KH7 artspace">
+      <ul class="tags">
+        <li>Exhibitions</li>
+        <li>Independent gallery</li>
+        <li>Free entry</li>
+      </ul>
+      </div>
+      <p>Click to read more</p>
+    </a>
+
+  </main>
+
+  <footer>
+    <p>Want to get updated about upcoming events &amp; new locations we add?
+       Sign up for our free newsletter. No spam, we pinky promise.</p>
+    <form class="newsletter">
+      <label for="email">Email:</label>
+      <input type="email" id="email" required>
+      <button type="submit">Submit</button>
+    </form>
+  </footer>
+
+  
+
+  <script src="script.js"></script>
+</body>
+</html>
